@@ -3,126 +3,372 @@
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width,initial-scale=1" name="viewport">
+    <meta content="Studio WGX hosts a collection of browser-based games and experimental web experiences." name="description">
+    <meta content="#111827" name="theme-color">
     <title>STUDIO//WGX</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #111827;
+            --panel: rgba(31, 41, 55, 0.92);
+            --panel-border: rgba(107, 114, 128, 0.8);
+            --text: #f9fafb;
+            --muted: #d1d5db;
+            --highlight: rgba(251, 191, 36, 0.8);
+            --shadow: rgba(15, 23, 42, 0.28);
+        }
+
         body {
-            font-family: 'Inter Tight', sans-serif
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter Tight', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .page-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem 2rem;
+        }
+
+        .site-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .brand-logo {
+            display: block;
+            width: auto;
+            max-height: 8rem;
+            margin: 0 auto 1rem;
+        }
+
+        .page-title {
+            margin: 0;
+            color: #22d3ee;
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .game-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .game-item {
+            display: flex;
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 16px 35px var(--shadow);
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .game-item:hover {
+            border-color: var(--highlight);
+            transform: translateY(-1px);
+            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
+        }
+
+        .game-item img {
+            width: 18rem;
+            height: auto;
+            min-height: 12rem;
+            object-fit: cover;
+            background: var(--bg);
+        }
+
+        .game-card-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.25rem;
+        }
+
+        .game-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .game-title {
+            margin: 0;
+            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .game-copy {
+            margin: 0 0 1rem;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .game-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .game-chip {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1.5;
+            background: #374151;
+            color: #e5e7eb;
+        }
+
+        .game-chip--success {
+            background: #bbf7d0;
+            color: #166534;
+        }
+
+        .game-chip--warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .game-chip--spotlight {
+            background: #fbbf24;
+            color: #111827;
+            box-shadow: 0 8px 18px rgba(251, 191, 36, 0.22);
+        }
+
+        .game-cta {
+            display: inline-block;
+            width: 100%;
+            border-radius: 0.75rem;
+            padding: 0.8rem 1.25rem;
+            font-weight: 700;
+            text-align: center;
+            color: #111827;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .game-cta:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.04);
+        }
+
+        .game-cta--amber {
+            background: #fbbf24;
+            box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        }
+
+        .game-cta--amber:hover {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .game-cta--blue {
+            background: #3b82f6;
+            color: #f8fafc;
+        }
+
+        .game-cta--pink {
+            background: #ec4899;
+            color: #fdf2f8;
+        }
+
+        .game-cta--cyan {
+            background: #06b6d4;
+            color: #ecfeff;
+        }
+
+        .game-cta--violet {
+            background: #8b5cf6;
+            color: #f5f3ff;
+        }
+
+        .game-cta--red {
+            background: #ef4444;
+            color: #fef2f2;
+        }
+
+        .site-footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        .site-footer a {
+            color: #9ca3af;
+        }
+
+        @media (max-width: 640px) {
+            .game-item {
+                flex-direction: column;
+            }
+
+            .game-item img {
+                width: 100%;
+                min-height: 12rem;
+            }
         }
     </style>
 </head>
-<body class="bg-gray-900 text-white">
-    <div class="mx-auto container md:py-12 px-4 py-8">
-        <header class="mb-10 md:mb-16 text-center">
-            <img alt="Studio WGX Logo" class="mx-auto h-32" src="studiowgx.png">
-            <h1 class="font-bold mb-2 md:text-5xl text-4xl text-cyan-400">Web Games</h1>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <img alt="Studio WGX Logo" class="brand-logo" src="studiowgx.png">
+            <h1 class="page-title">Web Games</h1>
         </header>
 
-        <!-- New Releases Section: Storage Lords & Wikipedia Golf -->
-        <section class="mb-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-            
-            <!-- Storage Lords -->
-            <div class="rounded-xl bg-gray-800 overflow-hidden shadow-2xl border border-gray-700 hover:border-amber-500/50 transition-colors duration-300 flex flex-col h-full">
-                <div class="relative bg-gray-900">
-                    <img alt="Storage Lords Gameplay" class="w-full h-64 object-cover" src="storage_lords.jpg">
-                    <div class="absolute top-4 left-4">
-                         <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-amber-500 text-gray-900 shadow-lg">👑 New Release</span>
+        <main class="game-list" aria-label="Game list">
+            <article class="game-item">
+                <img alt="Storage Lords Gameplay" src="storage_lords.jpg" loading="lazy" decoding="async">
+                <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+                    <div>
+                        <div class="game-header-row">
+                            <h2 class="game-title" style="color:#fbbf24;">Storage Lords</h2>
+                            <span class="game-chip game-chip--spotlight">👑 New Release</span>
+                        </div>
+                        <p class="mb-4 text-base md:text-lg text-gray-300 leading-relaxed">
+                            Build and manage your own self-storage empire. Design facilities, optimize security, manage tenants, and become the tycoon of holding people's junk.
+                        </p>
                     </div>
-                </div>
-                <div class="p-8 flex flex-col justify-center flex-grow">
-                    <h2 class="font-bold mb-3 text-3xl md:text-4xl text-amber-400">Storage Lords</h2>
-                    <p class="mb-6 text-lg text-gray-300 leading-relaxed">
-                        Build and manage your own self-storage empire. Design facilities, optimize security, manage tenants, and become the tycoon of holding people's junk.
-                    </p>
-                    
-                    <div class="items-center flex flex-wrap gap-2 mb-8">
+
+                    <div class="mb-5 game-meta">
                         <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span>
                         <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span>
                         <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-green-200 text-green-800">✅ Completed</span>
-
                     </div>
-                    
-                    <a href="https://studiowgx.willgrant.org/storage-lords/" class="mt-auto duration-300 rounded-lg font-bold text-lg inline-block px-8 py-4 text-center text-gray-900 transition-all w-full bg-amber-500 hover:bg-amber-400 hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] transform hover:-translate-y-0.5">
+
+                    <a href="https://studiowgx.willgrant.org/storage-lords/" class="game-cta game-cta--amber">
                         Play Storage Lords Now
                     </a>
                 </div>
-            </div>
+            </article>
 
-            <!-- Wikipedia Golf (Moved Up) -->
-            <div class="rounded-xl bg-gray-800 overflow-hidden shadow-2xl border border-gray-700 hover:border-amber-500/50 transition-colors duration-300 flex flex-col h-full">
-                <img alt="Wikipedia Golf" class="w-full h-64 object-cover" src="/wikipedia-golf.png">
-                <div class="p-8 flex flex-col justify-center flex-grow">
-                    <h2 class="font-bold mb-3 text-3xl md:text-4xl text-amber-400">Wikipedia Golf</h2>
-                    <p class="mb-6 text-lg text-gray-300 leading-relaxed">Get from wiki page A to B using only blue on-page links.</p>
-                    <div class="items-center flex flex-wrap gap-2 mb-8"><span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span> <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span> <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-green-200 text-green-800">✅ Completed</span></div>
-                    <a href="https://studiowgx.willgrant.org/wikipedia-golf/" class="mt-auto duration-300 rounded-lg font-bold text-lg inline-block px-8 py-4 text-center text-gray-900 transition-all w-full bg-amber-500 hover:bg-amber-400 hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] transform hover:-translate-y-0.5">Play Wikipedia Golf</a>
-                </div>
-            </div>
+            <article class="game-item">
+                <img alt="Wikipedia Golf" src="wikipedia-golf.png" loading="lazy" decoding="async">
+                <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+                    <div>
+                        <h2 class="game-title" style="color:#fbbf24;">Wikipedia Golf</h2>
+                        <p class="mb-4 text-base md:text-lg text-gray-300 leading-relaxed">Get from wiki page A to B using only blue on-page links.</p>
+                    </div>
 
-        </section>
-
-        <main class="gap-8 grid grid-cols-1 lg:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
-
-            <!-- 16px dungeon -->
-            <div class="duration-300 rounded-lg bg-gray-800 ease-in-out hover:scale-105 overflow-hidden shadow-lg transform transition-transform">
-                <img alt="16px Dungeon" class="w-full h-48 object-cover" src="/16px-dungeon.png">
-                <div class="p-6">
-                    <h2 class="font-bold mb-2 text-2xl text-violet-300">16px Dungeon</h2>
-                    <p class="mb-4 text-gray-400">A procedurally-generated single-player dungeon to explore...</p>
-                    <div class="items-center flex flex-wrap gap-2 mb-4"><span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span> <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span> <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-yellow-200 text-yellow-800">🧪 Beta</span></div><a href="https://studiowgx.willgrant.org/dungeon16px/" class="duration-300 rounded-lg font-semibold inline-block px-4 py-2 text-center text-gray-900 transition-colors w-full bg-violet-500 hover:bg-violet-400">Play 16px Dungeon</a>
-                </div>
-            </div>
-
-             <!-- ad/no -->
-            <div class="duration-300 rounded-lg bg-gray-800 ease-in-out hover:scale-105 overflow-hidden shadow-lg transform transition-transform">
-                <img alt="AD/NO Generator" class="w-full h-48 object-cover" src="/adno.png">
-                <div class="p-6">
-                    <h2 class="font-bold mb-2 text-2xl text-blue-300">AD/NO</h2>
-                    <p class="mb-4 text-gray-400">Find your next procrastination rabbit-hole by combining random adjectives and nouns.</p>
-                    <div class="items-center flex flex-wrap gap-2 mb-4"><span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span> <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span> <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-green-200 text-green-800">✅ Completed</span></div><a href="https://studiowgx.willgrant.org/adno/" class="duration-300 rounded-lg font-semibold inline-block px-4 py-2 text-center text-gray-900 transition-colors w-full bg-blue-500 hover:bg-blue-400">Play AD/NO</a>
-                </div>
-            </div>
-
-            <!-- Masterpiece Preservationist (Added) -->
-            <div class="duration-300 rounded-lg bg-gray-800 ease-in-out hover:scale-105 overflow-hidden shadow-lg transform transition-transform">
-                <img alt="Masterpiece Preservationist" class="w-full h-48 object-cover" src="/masterpiece-preservationist.jpg">
-                <div class="p-6">
-                    <h2 class="font-bold mb-2 text-2xl text-pink-300">Masterpiece Preservationist</h2>
-                    <p class="mb-4 text-gray-400">Scrub to remove a century of dirt and reveal the masterpiece!</p>
-                    <div class="items-center flex flex-wrap gap-2 mb-4">
+                    <div class="mb-5 game-meta">
                         <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span>
                         <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span>
                         <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-green-200 text-green-800">✅ Completed</span>
                     </div>
-                    <a href="https://studiowgx.willgrant.org/masterpiece-preservationist/" class="duration-300 rounded-lg font-semibold inline-block px-4 py-2 text-center text-gray-900 transition-colors w-full bg-pink-500 hover:bg-pink-400">Play Masterpiece Preservationist</a>
-                </div>
-            </div>
 
-            <!-- rng clicker -->
-            <div class="duration-300 rounded-lg bg-gray-800 ease-in-out hover:scale-105 overflow-hidden shadow-lg transform transition-transform">
-                <img alt="RNG Clicker" class="w-full h-48 object-cover" src="/rng-clicker.png">
-                <div class="p-6">
-                    <h2 class="font-bold mb-2 text-2xl text-cyan-300">RNG Clicker</h2>
-                    <p class="mb-4 text-gray-400">It's just you vs the Random Number Generator, your fate is already sealed.</p>
-                    <div class="items-center flex flex-wrap gap-2 mb-4"><span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span> <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span> <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-green-200 text-green-800">✅ Completed</span></div><a href="https://studiowgx.willgrant.org/rng-clicker/" class="duration-300 rounded-lg font-semibold inline-block px-4 py-2 text-center text-gray-900 transition-colors w-full bg-cyan-500 hover:bg-cyan-400">Play RNG Clicker</a>
+                    <a href="https://studiowgx.willgrant.org/wikipedia-golf/" class="game-cta game-cta--amber">
+                        Play Wikipedia Golf
+                    </a>
                 </div>
-            </div>
+            </article>
 
-            <!-- robot wasteland survivor -->
-            <div class="duration-300 rounded-lg bg-gray-800 ease-in-out hover:scale-105 overflow-hidden shadow-lg transform transition-transform">
-                <img alt="Robot Wasteland Survivor" class="w-full h-48 object-cover" src="/robot-wasteland-survivor.png">
-                <div class="p-6">
-                    <h2 class="font-bold mb-2 text-2xl text-red-300">Robot Wasteland Survivor</h2>
-                    <p class="mb-4 text-gray-400">Post-apocalyptic Robot-battling survivorslike: Can you survive the onslaught?</p>
-                    <div class="items-center flex flex-wrap gap-2 mb-4"><span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span> <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-yellow-200 text-yellow-800">🧪 Beta</span></div><a href="https://studiowgx.willgrant.org/robot-wasteland-survivor/" class="duration-300 rounded-lg font-semibold inline-block px-4 py-2 text-center text-gray-900 transition-colors w-full bg-red-500 hover:bg-red-400">Play Robot Wasteland Survivor</a>
+            <article class="game-item">
+                <img alt="AD/NO Generator" src="adno.png" loading="lazy" decoding="async">
+                <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+                    <div>
+                        <h2 class="game-title" style="color:#93c5fd;">AD/NO</h2>
+                        <p class="mb-4 text-base md:text-lg text-gray-300 leading-relaxed">Find your next procrastination rabbit-hole by combining random adjectives and nouns.</p>
+                    </div>
+
+                    <div class="mb-5 game-meta">
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span>
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span>
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-green-200 text-green-800">✅ Completed</span>
+                    </div>
+
+                    <a href="https://studiowgx.willgrant.org/adno/" class="game-cta game-cta--blue">Play AD/NO</a>
                 </div>
-            </div>
+            </article>
 
+            <article class="game-item">
+                <img alt="Masterpiece Preservationist" src="masterpiece-preservationist.jpg" loading="lazy" decoding="async">
+                <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+                    <div>
+                        <h2 class="game-title" style="color:#f9a8d4;">Masterpiece Preservationist</h2>
+                        <p class="mb-4 text-base md:text-lg text-gray-300 leading-relaxed">Scrub to remove a century of dirt and reveal the masterpiece!</p>
+                    </div>
+
+                    <div class="mb-5 game-meta">
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span>
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span>
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-green-200 text-green-800">✅ Completed</span>
+                    </div>
+
+                    <a href="https://studiowgx.willgrant.org/masterpiece-preservationist/" class="game-cta game-cta--pink">Play Masterpiece Preservationist</a>
+                </div>
+            </article>
+
+            <article class="game-item">
+                <img alt="Robot Wasteland Survivor" src="robot-wasteland-survivor.png" loading="lazy" decoding="async">
+                <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+                    <div>
+                        <h2 class="game-title" style="color:#fca5a5;">Robot Wasteland Survivor</h2>
+                        <p class="mb-4 text-base md:text-lg text-gray-300 leading-relaxed">Post-apocalyptic robot-battling survival: can you survive the onslaught?</p>
+                    </div>
+
+                    <div class="mb-5 game-meta">
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span>
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-yellow-200 text-yellow-800">🧪 Beta</span>
+                    </div>
+
+                    <a href="https://studiowgx.willgrant.org/robot-wasteland-survivor/" class="game-cta game-cta--red">Play Robot Wasteland Survivor</a>
+                </div>
+            </article>
+
+            <article class="game-item">
+                <img alt="RNG Clicker" src="rng-clicker.png" loading="lazy" decoding="async">
+                <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+                    <div>
+                        <h2 class="game-title" style="color:#67e8f9;">RNG Clicker</h2>
+                        <p class="mb-4 text-base md:text-lg text-gray-300 leading-relaxed">It's just you vs the Random Number Generator, your fate is already sealed.</p>
+                    </div>
+
+                    <div class="mb-5 game-meta">
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span>
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span>
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-green-200 text-green-800">✅ Completed</span>
+                    </div>
+
+                    <a href="https://studiowgx.willgrant.org/rng-clicker/" class="game-cta game-cta--cyan">Play RNG Clicker</a>
+                </div>
+            </article>
+
+            <article class="game-item">
+                <img alt="16px Dungeon" src="16px-dungeon.png" loading="lazy" decoding="async">
+                <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
+                    <div>
+                        <h2 class="game-title" style="color:#c4b5fd;">16px Dungeon</h2>
+                        <p class="mb-4 text-base md:text-lg text-gray-300 leading-relaxed">A procedurally-generated single-player dungeon to explore...</p>
+                    </div>
+
+                    <div class="mb-5 game-meta">
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">📱 Mobile</span>
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-gray-700 text-gray-300">💻 Desktop</span>
+                        <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-yellow-200 text-yellow-800">🧪 Beta</span>
+                    </div>
+
+                    <a href="https://studiowgx.willgrant.org/dungeon16px/" class="game-cta game-cta--violet">Play 16px Dungeon</a>
+                </div>
+            </article>
         </main>
-        <footer class="md:mt-16 mt-10 text-center text-gray-500"><a href="https://willgrant.org" target="_blank">made by wgx</a></footer>
+
+        <footer class="site-footer"><a href="https://willgrant.org" rel="noopener noreferrer" target="_blank">made by wgx</a></footer>
     </div>
 </body>
 </html>
