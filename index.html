@@ -203,6 +203,44 @@
             color: #fef2f2;
         }
 
+        .rng-preview {
+            display: flex;
+            align-items: center;
+            background: #161719;
+        }
+
+        .rng-preview img {
+            object-fit: contain;
+            background: transparent;
+        }
+
+        .rng-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rng-actions .game-cta {
+            flex: 1 1 14rem;
+            color: #10271f;
+            background: #81f3b6;
+        }
+
+        .rng-original {
+            padding: 0.75rem 0;
+            font-size: 0.875rem;
+            color: var(--muted);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+
+        .rng-original:hover,
+        .rng-original:focus-visible {
+            color: #81f3b6;
+        }
+
         .site-footer {
             margin-top: 2.5rem;
             text-align: center;
@@ -313,11 +351,13 @@
             </article>
 
             <article class="game-item">
-                <img alt="RNG Clicker" src="rng-clicker.png" loading="lazy" decoding="async">
+                <a class="rng-preview" href="https://studiowgx.willgrant.org/rng-clicker-2/" tabindex="-1" aria-hidden="true">
+                    <img alt="" src="rng-clicker-2.png" width="576" height="532" loading="lazy" decoding="async">
+                </a>
                 <div class="flex flex-1 flex-col justify-between p-5 md:p-6">
                     <div>
-                        <h2 class="game-title" style="color:#67e8f9;">RNG Clicker</h2>
-                        <p class="mb-4 text-base md:text-lg text-gray-300 leading-relaxed">It's just you vs the Random Number Generator, your fate is already sealed.</p>
+                        <h2 class="game-title" style="color:#81f3b6;">RNG Clicker 2</h2>
+                        <p class="mb-4 text-base md:text-lg text-gray-300 leading-relaxed">Reach Level 999 by repeatedly asking a random number generator to be reasonable.</p>
                     </div>
 
                     <div class="mb-5 game-meta">
@@ -326,7 +366,10 @@
                         <span class="font-bold inline-flex items-center leading-sm px-3 py-1 rounded-full text-xs bg-green-200 text-green-800">✅ Completed</span>
                     </div>
 
-                    <a href="https://studiowgx.willgrant.org/rng-clicker/" class="game-cta game-cta--cyan">Play RNG Clicker</a>
+                    <div class="rng-actions">
+                        <a href="https://studiowgx.willgrant.org/rng-clicker-2/" class="game-cta">Play RNG Clicker 2</a>
+                        <a href="https://studiowgx.willgrant.org/rng-clicker/" class="rng-original">Play the original RNG Clicker</a>
+                    </div>
                 </div>
             </article>
 
